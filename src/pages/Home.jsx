@@ -1,13 +1,12 @@
 import { motion } from 'framer-motion';
 import { useEffect, useMemo, useState } from 'react';
-import { FiGithub, FiInstagram, FiLinkedin, FiMail, FiPhone, FiSend } from 'react-icons/fi';
+import { FiGithub, FiInstagram, FiLinkedin, FiMail, FiPhone, FiSend, FiMonitor, FiCode, FiSmartphone, FiShield, FiZap, FiBook } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import emailjs from 'emailjs-com';
 import gsap from 'gsap';
 import ThreeScene from '../components/ThreeScene';
 import FloatingLogo from '../components/FloatingLogo';
 import SectionHeader from '../components/SectionHeader';
-import Testimonials from '../components/Testimonials';
 import GitHubStats from '../components/GitHubStats';
 import Certificates from '../components/Certificates';
 import ExperienceTimeline from '../components/ExperienceTimeline';
@@ -38,6 +37,39 @@ const stats = [
 ];
 
 const softSkills = ['Problem Solving', 'Team Collaboration', 'Time Management', 'Creative Execution'];
+
+const whyChooseItems = [
+  {
+    title: 'Full Stack Development',
+    description: 'Build responsive, scalable, and modern web applications using the latest technologies.',
+    Icon: FiMonitor,
+  },
+  {
+    title: 'Clean & Maintainable Code',
+    description: 'Write structured, readable, optimized, and production-ready code following best practices.',
+    Icon: FiCode,
+  },
+  {
+    title: 'Responsive Design',
+    description: 'Create websites that work perfectly across mobile, tablet, laptop, and desktop devices.',
+    Icon: FiSmartphone,
+  },
+  {
+    title: 'Secure & Reliable',
+    description: 'Develop secure applications with authentication, validation, and reliable backend architecture.',
+    Icon: FiShield,
+  },
+  {
+    title: 'Problem Solving',
+    description: 'Analyze complex problems and deliver practical, efficient, and user-friendly solutions.',
+    Icon: FiZap,
+  },
+  {
+    title: 'Continuous Learning',
+    description: 'Always learning new technologies, improving skills, and building better projects every day.',
+    Icon: FiBook,
+  },
+];
 
 export default function Home() {
   const [filter, setFilter] = useState('All');
@@ -236,7 +268,30 @@ export default function Home() {
       </section>
 
       <Certificates />
-      <Testimonials />
+      <section id="why-choose-me" className="px-4 py-24 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <SectionHeader label="Why Choose Me" title="What I bring to every project." />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            {whyChooseItems.map((item, index) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.05 }}
+                whileHover={{ y: -6 }}
+                className="glass rounded-[2rem] border border-white/10 bg-black/40 p-8 shadow-[0_30px_90px_rgba(109,93,246,0.12)] transition-transform duration-300 hover:-translate-y-2 hover:shadow-[0_35px_120px_rgba(109,93,246,0.22)]"
+              >
+                <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-primary/20 to-secondary/20 text-3xl text-white shadow-neon">
+                  <item.Icon />
+                </div>
+                <h3 className="mt-6 text-xl font-semibold text-white">{item.title}</h3>
+                <p className="mt-3 text-slate-400">{item.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
       <GitHubStats />
 
       <section id="contact" className="px-4 py-24 lg:px-8">
