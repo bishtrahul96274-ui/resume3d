@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useEffect, useMemo, useState } from 'react';
-import { FiGithub, FiInstagram, FiLinkedin, FiMail, FiPhone, FiSend, FiMonitor, FiCode, FiSmartphone, FiShield, FiZap, FiBook } from 'react-icons/fi';
+import { FiGithub, FiInstagram, FiLinkedin, FiMail, FiPhone, FiSend, FiMonitor, FiCode, FiSmartphone, FiShield, FiZap, FiBook, FiClock } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import emailjs from 'emailjs-com';
 import gsap from 'gsap';
@@ -36,7 +36,14 @@ const stats = [
   { label: 'Global Reach', value: '0' },
 ];
 
-const softSkills = ['Problem Solving', 'Team Collaboration', 'Time Management', 'Creative Execution'];
+const featureCards = [
+  { title: 'Problem Solving', description: 'Finding efficient and scalable solutions.', Icon: FiZap },
+  { title: 'Fast Learner', description: 'Quickly learning new technologies.', Icon: FiBook },
+  { title: 'Team Collaboration', description: 'Working effectively in teams.', Icon: FiMonitor },
+  { title: 'Time Management', description: 'Delivering projects on schedule.', Icon: FiClock || FiMonitor },
+  { title: 'Clean Code', description: 'Writing maintainable and readable code.', Icon: FiCode },
+  { title: 'Performance Optimization', description: 'Building fast and optimized web applications.', Icon: FiShield },
+];
 
 const whyChooseItems = [
   {
@@ -180,12 +187,22 @@ export default function Home() {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass rounded-[2rem] p-10">
             <SectionHeader label="About" title="Creative vision, strategic development, and polished execution." />
             <p className="text-slate-400">I am a Full Stack Developer with a BCA qualification and hands-on experience in building responsive web applications. I specialize in frontend development, backend architecture, database connectivity, REST API integration, CRUD operations, authentication, debugging, and AI-assisted solutions.</p>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {stats.map((item) => (
-                <div key={item.label} className="rounded-3xl border border-white/10 bg-white/5 p-6 text-center">
-                  <div className="text-3xl font-semibold text-white">{item.value}</div>
-                  <div className="mt-2 text-sm uppercase tracking-[0.2em] text-slate-400">{item.label}</div>
-                </div>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {featureCards.map((item, index) => (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: index * 0.05 }}
+                  className="glass rounded-[2rem] border border-white/10 bg-black/30 p-5 shadow-[0_20px_80px_rgba(109,93,246,0.08)] transition-transform duration-300 hover:-translate-y-1 hover:bg-white/10"
+                >
+                  <div className="flex h-14 w-14 items-center justify-center rounded-3xl bg-gradient-to-br from-primary/20 to-secondary/20 text-2xl text-white shadow-neon">
+                    <item.Icon />
+                  </div>
+                  <h3 className="mt-4 text-lg font-semibold text-white">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-400">{item.description}</p>
+                </motion.div>
               ))}
             </div>
             <div className="mt-10 grid gap-3 sm:grid-cols-2">
