@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useEffect, useMemo, useState } from 'react';
 import { FiGithub, FiInstagram, FiLinkedin, FiMail, FiPhone, FiSend, FiMonitor, FiCode, FiSmartphone, FiShield, FiZap, FiBook, FiClock } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
+import { SiHtml5, SiCss3, SiJavascript, SiTypescript, SiReact, SiNextdotjs, SiTailwindcss, SiBootstrap, SiNodedotjs, SiExpress, SiDjango, SiMongodb, SiMysql, SiGit, SiGithub as SiGithubIcon, SiVisualstudiocode, SiPostman, SiDocker, SiFigma, SiFramer, SiThreedotjs, SiGsap } from 'react-icons/si';
 import emailjs from 'emailjs-com';
 import gsap from 'gsap';
 import ThreeScene from '../components/ThreeScene';
@@ -43,6 +44,31 @@ const featureCards = [
   { title: 'Time Management', description: 'Delivering projects on schedule.', Icon: FiClock || FiMonitor },
   { title: 'Clean Code', description: 'Writing maintainable and readable code.', Icon: FiCode },
   { title: 'Performance Optimization', description: 'Building fast and optimized web applications.', Icon: FiShield },
+];
+
+const allSkills = [
+  { name: 'HTML5', progress: 95, Icon: SiHtml5 },
+  { name: 'CSS3', progress: 94, Icon: SiCss3 },
+  { name: 'JavaScript', progress: 92, Icon: SiJavascript },
+  { name: 'TypeScript', progress: 85, Icon: SiTypescript },
+  { name: 'React.js', progress: 94, Icon: SiReact },
+  { name: 'Next.js', progress: 88, Icon: SiNextdotjs },
+  { name: 'Tailwind CSS', progress: 96, Icon: SiTailwindcss },
+  { name: 'Bootstrap', progress: 90, Icon: SiBootstrap },
+  { name: 'Node.js', progress: 88, Icon: SiNodedotjs },
+  { name: 'Express.js', progress: 86, Icon: SiExpress },
+  { name: 'Django', progress: 82, Icon: SiDjango },
+  { name: 'MongoDB', progress: 88, Icon: SiMongodb },
+  { name: 'MySQL', progress: 85, Icon: SiMysql },
+  { name: 'Git', progress: 92, Icon: SiGit },
+  { name: 'GitHub', progress: 94, Icon: SiGithubIcon },
+  { name: 'VS Code', progress: 98, Icon: SiVisualstudiocode },
+  { name: 'Postman', progress: 90, Icon: SiPostman },
+  { name: 'Docker', progress: 80, Icon: SiDocker },
+  { name: 'Figma', progress: 90, Icon: SiFigma },
+  { name: 'Framer Motion', progress: 90, Icon: SiFramer },
+  { name: 'Three.js', progress: 86, Icon: SiThreedotjs },
+  { name: 'GSAP', progress: 88, Icon: SiGsap },
 ];
 
 const whyChooseItems = [
@@ -214,12 +240,45 @@ export default function Home() {
 
           <motion.div id="skills" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass rounded-[2rem] p-10">
             <SectionHeader label="What I Know" title="Skills that power premium builds." />
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {techLogos.filter((tech) => [
-                'HTML5','CSS3','JavaScript','React','Tailwind CSS','Bootstrap','Node.js','Express.js','MongoDB','MySQL','PostgreSQL','Git','GitHub','VS Code','Postman','Docker','Figma','Framer Motion','Three.js','GSAP'
-              ].includes(tech.name)).map((tech) => (
-                <TechSkillCard key={tech.name} Icon={tech.Icon} name={tech.name} level={tech.level} progress={tech.progress} accent="bg-primary/20" />
-              ))}
+            <div className="mt-8 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+              <div className="space-y-6">
+                <h2 className="text-3xl font-semibold text-white">All Skills</h2>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-2">
+                  {allSkills.map((skill, index) => (
+                    <motion.div
+                      key={skill.name}
+                      initial={{ opacity: 0, y: 18 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: index * 0.03 }}
+                      className="glass rounded-[2rem] border border-white/10 bg-black/30 p-5 shadow-[0_20px_80px_rgba(109,93,246,0.08)]"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-3xl bg-white/10 text-2xl text-white shadow-neon">
+                          <skill.Icon />
+                        </div>
+                        <div className="text-base font-semibold text-white">{skill.name}</div>
+                      </div>
+                      <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/10">
+                        <motion.div
+                          className="h-full rounded-full bg-gradient-to-r from-primary to-secondary"
+                          initial={{ width: 0 }}
+                          animate={{ width: `${skill.progress}%` }}
+                          transition={{ duration: 0.8, ease: 'easeOut' }}
+                        />
+                      </div>
+                      <div className="mt-3 text-right text-sm font-semibold text-white">{skill.progress}%</div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {techLogos.filter((tech) => [
+                  'HTML5','CSS3','JavaScript','React','Tailwind CSS','Bootstrap','Node.js','Express.js','MongoDB','MySQL','PostgreSQL','Git','GitHub','VS Code','Postman','Docker','Figma','Framer Motion','Three.js','GSAP'
+                ].includes(tech.name)).map((tech) => (
+                  <TechSkillCard key={tech.name} Icon={tech.Icon} name={tech.name} level={tech.level} progress={tech.progress} accent="bg-primary/20" />
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>
