@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" rx="40" fill="#050816"/>
+  <rect x="80" y="80" width="1040" height="470" rx="32" fill="#0B1120" stroke="#6D5DF6" stroke-opacity="0.4"/>
+  <circle cx="320" cy="320" r="140" fill="url(#g)" opacity="0.7"/>
+  <text x="180" y="270" fill="#ffffff" font-size="54" font-family="Inter, Arial, sans-serif">Rahul Bisht</text>
+  <text x="180" y="340" fill="#94A3B8" font-size="32" font-family="Inter, Arial, sans-serif">Full Stack Developer</text>
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6D5DF6"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+</svg>
